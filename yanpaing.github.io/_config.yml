@@ -1,0 +1,22 @@
+title: "Signal & Story"
+description: "Tech news and personal notes for a curious, connected world."
+author: Yan Paing
+url: https://yanpaingyp.github.io
+baseurl: ""
+lang: en
+timezone: Asia/Yangon
+permalink: /:categories/:year/:month/:day/:title/
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+exclude:
+  - .github
+  - scripts
+  - requirements.txt
+  - README.md
+defaults:
+  - scope:
+      path: "_posts"
+    values:
+      layout: post

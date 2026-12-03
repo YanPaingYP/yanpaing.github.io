@@ -1,0 +1,92 @@
+---
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta name="author" content="{{ site.author | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Categories &amp; Tags — {{ site.title | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Categories &amp; Tags — {{ site.title | escape }}">
+  <meta name="twitter:description" content="{{ site.description | escape }}">
+  <title>Categories &amp; Tags — {{ site.title | escape }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home"><span class="brand-mark">S.</span><span class="brand-copy"><span class="brand-name">{{ site.title | escape }}</span><span class="brand-tagline">{{ site.description | escape }}</span></span></a>
+      <div class="nav-links">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/blog.html?category=tech' | relative_url }}">Tech</a>
+        <a href="{{ '/blog.html' | relative_url }}">Journal</a>
+        <a href="{{ '/#about' | relative_url }}">About</a>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+        <span class="theme-label">Dark</span>
+      </button>
+    </nav>
+  </header>
+  <main class="topics-main container">
+    <a class="back-link" href="blog.html">← Back to the journal</a>
+    <header class="topics-heading">
+      <p class="eyebrow">FIND A THREAD</p>
+      <h1>Categories &amp; <span class="serif-accent">tags.</span></h1>
+      <p>Browse journal notes by subject, or search everything in the journal.</p>
+    </header>
+    <section class="topic-section" aria-labelledby="categories-title">
+      <h2 id="categories-title">Categories</h2>
+      <div class="topic-list">
+        <a class="topic-card" href="blog.html?category=design"><span>Design</span><span>Visual ideas and thoughtful details ↗</span></a>
+        <a class="topic-card" href="blog.html?category=web"><span>The web</span><span>Notes on building for the internet ↗</span></a>
+        <a class="topic-card" href="blog.html?category=notes"><span>Notes</span><span>Learning, drafts, and observations ↗</span></a>
+        <a class="topic-card" href="blog.html?category=tech"><span>Tech</span><span>Technology news and explainers ↗</span></a>
+        {% for category in site.categories %}
+        {% unless category[0] == "Tech" or category[0] == "tech" %}
+        <a class="topic-card" href="blog.html?category={{ category[0] | downcase | url_encode }}"><span>{{ category[0] | capitalize | escape }}</span><span>{{ category[1].size }} {% if category[1].size == 1 %}article{% else %}articles{% endif %} ↗</span></a>
+        {% endunless %}
+        {% endfor %}
+      </div>
+    </section>
+    <section class="topic-section" aria-labelledby="tags-title">
+      <h2 id="tags-title">Tags</h2>
+      <div class="tag-list">
+        <a href="blog.html?tag=bilingual">Bilingual</a>
+        <a href="blog.html?tag=typography">Typography</a>
+        <a href="blog.html?tag=minimalism">Minimalism</a>
+        <a href="blog.html?tag=learning">Learning</a>
+        <a href="blog.html?tag=first-draft">First draft</a>
+        <a href="blog.html?tag=techcrunch">TechCrunch</a>
+        <a href="blog.html?tag=tech-news">Tech news</a>
+        {% for tag in site.tags %}
+        {% unless tag[0] == "TechCrunch" or tag[0] == "tech-news" %}
+        <a href="blog.html?tag={{ tag[0] | url_encode }}">{{ tag[0] | escape }} <span>{{ tag[1].size }}</span></a>
+        {% endunless %}
+        {% endfor %}
+      </div>
+    </section>
+    <p class="topics-cta"><a class="button button-dark" href="blog.html">Explore all journal articles <span aria-hidden="true">↗</span></a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="{{ '/' | relative_url }}"><strong>{{ site.title | escape }}</strong><span>{{ site.description | escape }}</span></a>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="{{ '/' | relative_url }}">Home</a><a href="{{ '/blog.html?category=tech' | relative_url }}">Tech</a><a href="{{ '/blog.html' | relative_url }}">Journal</a><a href="{{ '/#about' | relative_url }}">About</a><a href="{{ '/categories.html' | relative_url }}">Topics</a></nav>
+      <p class="copyright">© <span data-year></span> {{ site.author | escape }}</p>
+    </div>
+  </footer>
+</body>
+</html>
